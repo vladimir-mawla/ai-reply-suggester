@@ -28,9 +28,16 @@ const LEGAL_THREAT =
 const ACCOUNT_SECURITY =
   /\b(hacked|compromised|unauthorized|unauthorised|someone (?:else )?(?:has |got )?(?:access|logged)|identity theft|phishing|two[- ]factor|2fa|reset my password|can'?t log ?in|locked out|stolen card)\b/i;
 
-/** Signals that money is in dispute, as opposed to merely discussed. */
-const DISPUTE_CONTEXT =
-  /\b(refund|charge(?:d|back)?|dispute|billed|billing|overcharg|double[- ]charg|money back|reimburse|invoice|payment)\b/i;
+/**
+ * Signals that money is in *dispute*, as opposed to merely discussed. Split
+ * across several patterns because customers phrase this two ways: with the
+ * vocabulary of billing, or with plain "I want my money back".
+ */
+const DISPUTE_CONTEXT: readonly RegExp[] = [
+  /\b(refund|chargeback|charge[sd]?|dispute|billed|billing|overcharg\w*|reimburse|invoice|payment)\b/i,
+  /\b(?:money|funds|it|them|that)\s+back\b/i,
+  /\b(?:want|get|give|send)\s+(?:me\s+)?(?:my\s+)?\$?[\d,]+(?:\.\d{1,2})?\s+back\b/i,
+];
 
 /** `$1,234.56`, `1234 dollars`, `USD 99`. Captures the numeric part only. */
 const MONEY =
@@ -65,11 +72,15 @@ export function detectEscalationTriggers(
   if (ACCOUNT_SECURITY.test(text)) {
     reasons.push("account_security");
   }
-  if (DISPUTE_CONTEXT.test(text) && largestAmountCents(text) >= threshold) {
+  if (hasDisputeContext(text) && largestAmountCents(text) >= threshold) {
     reasons.push("high_value_dispute");
   }
 
   return reasons;
+}
+
+function hasDisputeContext(text: string): boolean {
+  return DISPUTE_CONTEXT.some((pattern) => pattern.test(text));
 }
 
 /**
