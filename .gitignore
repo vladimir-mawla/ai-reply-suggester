@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets — never commit a real key.
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
