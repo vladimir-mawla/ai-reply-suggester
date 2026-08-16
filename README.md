@@ -30,11 +30,19 @@ console.log(suggestion.meta);              // model, attempts, latency, tokens
 
 ## Running it
 
+Requires Node 20.12 or newer.
+
 ```bash
 npm install
 cp .env.example .env   # add your ANTHROPIC_API_KEY
 npm run demo
 ```
+
+The demo reads `.env` from the project root via Node's built-in
+`process.loadEnvFile` — no `dotenv` dependency. That loading happens in the demo
+runner, not in the library: `ReplySuggester` never touches `process.env` on its
+own, so an application embedding it keeps control of its own configuration. If
+you'd rather not use a file, export `ANTHROPIC_API_KEY` in your shell instead.
 
 The demo walks three fixtures — a plain complaint, a billing dispute over the
 escalation threshold, and a legal threat — and prints what the agent's UI would
