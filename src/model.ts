@@ -80,7 +80,7 @@ export class AnthropicReplyModel implements ReplyModel {
         // Constrains decoding to the schema. The model cannot emit prose,
         // markdown fences, or a differently-shaped object — which is why there
         // is no fence-stripping or hand-rolled JSON repair anywhere below.
-        format: zodOutputFormat(replyDraftSchema, "reply_draft"),
+        format: zodOutputFormat(replyDraftSchema),
       },
       messages: [{ role: "user", content: userPrompt }],
     });
