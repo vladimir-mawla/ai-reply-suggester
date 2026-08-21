@@ -1,7 +1,7 @@
 {
   "name": "ai-reply-suggester",
   "version": "1.0.0",
-  "description": "AI-powered customer support reply suggester with structured output validation, deterministic escalation, and graceful degradation.",
+  "description": "AI cold-email outreach system \u2014 research, CV-aware drafting with Claude, human review, rate-limited sending \u2014 plus the reply suggester library.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,19 +15,22 @@
     "dist"
   ],
   "engines": {
-    "node": ">=20.12"
+    "node": ">=22.5"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-static.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "demo": "tsx src/cli.ts"
+    "demo": "tsx src/cli.ts",
+    "outreach": "tsx --disable-warning=ExperimentalWarning src/outreach/cli.ts",
+    "dashboard": "tsx --disable-warning=ExperimentalWarning src/outreach/cli.ts serve"
   },
   "keywords": [
     "anthropic",
     "claude",
-    "customer-support",
+    "cold-email",
+    "outreach",
     "llm",
     "structured-output"
   ],
