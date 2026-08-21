@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Outreach</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%E2%9C%89%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+/*
+ * One stylesheet, no framework. The page is four screens of tables and forms
+ * for one person; a build step would cost more than it returns.
+ */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --ink: #17171a;
+  --muted: #6b6b74;
+  --line: #e2e2df;
+  --accent: #1f6feb;
+  --good: #17803d;
+  --warn: #b45309;
+  --bad: #b42318;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16161a;
+    --panel: #1e1e23;
+    --ink: #ececed;
+    --muted: #9a9aa4;
+    --line: #2e2e36;
+    --accent: #6aa2ff;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header.top {
+  padding: 18px 24px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+.wiring { color: var(--muted); font-size: 12.5px; }
+main { padding: 16px 24px 64px; max-width: 1180px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin: 14px 0 20px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.stat b { display: block; font-size: 22px; font-weight: 620; letter-spacing: -0.02em; }
+.stat span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; flex-wrap: wrap; }
+nav.tabs button {
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 9px 14px; font: inherit; color: var(--muted); cursor: pointer;
+}
+nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 560; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.panel h2 { font-size: 14px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.spread { justify-content: space-between; }
+button, select, input, textarea {
+  font: inherit; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; line-height: 1.6; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 560; }
+button.danger { color: var(--bad); }
+button.small { padding: 4px 9px; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 520; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 8px; }
+td { padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+tr.clickable:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); cursor: pointer; }
+.tag { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag.sent, .tag.approved { color: var(--accent); border-color: currentColor; }
+.tag.replied { color: var(--good); border-color: currentColor; font-weight: 600; }
+.tag.opened { color: var(--warn); border-color: currentColor; }
+.tag.discarded, .tag.closed, .tag.failed { color: var(--bad); border-color: currentColor; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; background: var(--panel); }
+.card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card header { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.card header .row { flex-wrap: nowrap; align-items: center; }
+.card .who { font-weight: 600; }
+.card .who small { display: block; font-weight: 400; color: var(--muted); }
+.card .subject { width: 100%; font-weight: 560; margin-bottom: 8px; }
+.card .body { min-height: 190px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.basis { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); padding: 28px; text-align: center; }
+.log { font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: pre-wrap; max-height: 220px; overflow: auto; color: var(--muted); margin-top: 10px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+label.field { display: block; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+label.field input, label.field textarea, label.field select { width: 100%; margin-top: 4px; }
+dialog {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+  color: var(--ink); max-width: 760px; width: 92vw; padding: 20px;
+}
+dialog::backdrop { background: rgba(0,0,0,0.45); }
+dialog h2 { font-size: 14px; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+dialog h2:first-of-type { margin-top: 0; }
+pre.research { white-space: pre-wrap; font-size: 12.5px; max-height: 320px; overflow: auto; background: var(--bg); padding: 12px; border-radius: 8px; }
+#toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Outreach</h1>
+    <div class="wiring" id="wiring">loading…</div>
+  </div>
+  <div class="row">
+    <input id="actionLimit" type="number" min="1" max="200" value="25" style="width: 74px" title="How many leads this action should touch" />
+    <button data-action="research">Research</button>
+    <button data-action="draft">Draft</button>
+    <button data-action="followup">Follow-ups</button>
+    <button data-action="send" class="primary">Send approved</button>
+  </div>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="panel" id="jobPanel" hidden>
+    <div class="row spread"><h2 id="jobTitle">Job</h2><button class="small" id="jobClose">hide</button></div>
+    <div class="log" id="jobLog"></div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="review" aria-selected="true">Review</button>
+    <button data-tab="leads" aria-selected="false">Leads</button>
+    <button data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+
+  <section id="tab-review">
+    <div class="panel row spread">
+      <div class="row">
+        <select id="reviewKind">
+          <option value="draft">Awaiting review</option>
+          <option value="approved">Approved, not sent</option>
+          <option value="sent">Sent</option>
+          <option value="discarded">Discarded</option>
+        </select>
+        <select id="reviewNiche"><option value="">Every niche</option></select>
+        <span class="muted" id="reviewCount"></span>
+      </div>
+      <div class="row">
+        <button class="small" id="selectAll">Select all shown</button>
+        <button class="primary" id="approveSelected" disabled>Approve selected</button>
+      </div>
+    </div>
+    <div id="drafts"></div>
+  </section>
+
+  <section id="tab-leads" hidden>
+    <div class="panel">
+      <div class="row spread">
+        <div class="row">
+          <select id="leadStatus">
+            <option value="">Every status</option>
+            <option>new</option><option>researched</option><option>drafted</option>
+            <option>approved</option><option>sent</option><option>opened</option>
+            <option>replied</option><option>closed</option><option>discarded</option>
+          </select>
+          <select id="leadNiche"><option value="">Every niche</option></select>
+          <input id="leadSearch" placeholder="Search company, contact, email" style="min-width: 240px" />
+        </div>
+        <div class="row">
+          <button class="small" id="showAddLead">Add lead</button>
+          <button class="small" id="showImport">Import CSV</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel"><table id="leadTable"><thead><tr>
+      <th>Company</th><th>Contact</th><th>Niche</th><th>Status</th><th>Emails</th><th>Added</th>
+    </tr></thead><tbody></tbody></table><div class="empty" id="leadsEmpty" hidden>No leads match.</div></div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <form id="settingsForm">
+      <div class="panel">
+        <h2>Sender profile</h2>
+        <div class="grid2">
+          <label class="field">Your name<input name="name" required /></label>
+          <label class="field">Your email<input name="email" type="email" required /></label>
+          <label class="field">One line on what you do<input name="headline" required /></label>
+          <label class="field">Link to share (optional)<input name="link" placeholder="https://…" /></label>
+        </div>
+        <label class="field">Proof points — one per line. The model may use these as evidence and nothing else.
+          <textarea name="proofPoints" rows="4"></textarea></label>
+        <label class="field">Your CV — paste it whole. The model picks what is relevant to each recipient.
+          <textarea name="cvText" rows="10" placeholder="Paste your CV here, or load it with: npm run outreach -- cv path/to/cv.txt"></textarea></label>
+      </div>
+      <div class="panel">
+        <h2>The campaign</h2>
+        <label class="field">Offer template — the pitch that stays constant, personalised around.
+          <textarea name="offerTemplate" rows="4"></textarea></label>
+        <label class="field">Target niche — who you are writing to right now.
+          <textarea name="targetNiche" rows="2" placeholder="Independent and boutique hotels in Lebanon, UAE, Jordan and Egypt"></textarea></label>
+      </div>
+      <div class="panel">
+        <h2>Limits</h2>
+        <div class="grid2">
+          <label class="field">Daily send limit<input name="dailySendLimit" type="number" min="0" max="200" /></label>
+          <label class="field">Seconds between sends<input name="sendSpacingSeconds" type="number" min="0" max="86400" /></label>
+          <label class="field">Days before a follow-up<input name="followUpDelayDays" type="number" min="1" max="60" /></label>
+          <label class="field">Maximum follow-ups
+            <select name="maxFollowUps"><option value="0">none</option><option value="1">1</option><option value="2">2</option></select></label>
+          <label class="field">Follow up only if they opened
+            <select name="followUpRequiresOpen"><option value="true">yes</option><option value="false">no — follow up regardless</option></select></label>
+        </div>
+      </div>
+      <div class="row"><button class="primary" type="submit">Save settings</button><span class="muted" id="settingsSaved"></span></div>
+    </form>
+  </section>
+</main>
+
+<dialog id="leadDialog"></dialog>
+
+<dialog id="addLeadDialog">
+  <form method="dialog" id="addLeadForm">
+    <h2>Add a lead</h2>
+    <div class="grid2">
+      <label class="field">Company<input name="company" required /></label>
+      <label class="field">Email<input name="email" type="email" required /></label>
+      <label class="field">Contact name<input name="contactName" /></label>
+      <label class="field">Website<input name="website" placeholder="example.com" /></label>
+      <label class="field">Niche<input name="niche" /></label>
+    </div>
+    <label class="field">Notes — anything you know that their website will not say
+      <textarea name="notes" rows="3"></textarea></label>
+    <div class="row spread">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button class="primary" id="addLeadSubmit" value="add">Add lead</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="importDialog">
+  <h2>Import CSV</h2>
+  <p class="muted">Any column names close to <code>company</code>, <code>email</code>, <code>contact</code>,
+     <code>website</code>, <code>niche</code>, and <code>notes</code> are matched. Only <code>email</code> is required.
+     Addresses already known are skipped, not duplicated.</p>
+  <input type="file" id="importFile" accept=".csv,text/csv" />
+  <label class="field">…or paste the CSV<textarea id="importText" rows="8"></textarea></label>
+  <label class="field">Niche for rows that do not carry one<input id="importNiche" /></label>
+  <div class="row spread">
+    <button id="importCancel">Cancel</button>
+    <button class="primary" id="importSubmit">Import</button>
+  </div>
+  <div class="log" id="importLog"></div>
+</dialog>
+
+<div id="toast"></div>
+
+<script type="module">
+/*
+ * The dashboard.
+ *
+ * No framework and no build step: the server hands over one file and the page
+ * talks to the same JSON API the CLI uses. Rendering is full-redraw per
+ * section, which for a few hundred rows is instant and removes every class of
+ * stale-view bug that partial updates introduce.
+ *
+ * The one piece of real state is `selected` — the set of drafts ticked for
+ * batch approval — because that is the step the whole product is built around
+ * and losing it on a refresh would be infuriating.
+ */
+const state = {
+  token: localStorage.getItem("outreachToken") || "",
+  tab: "review",
+  drafts: [],
+  leads: [],
+  settings: null,
+  selected: new Set(),
+  jobTimer: null,
+};
+
+const $ = (selector) => document.querySelector(selector);
+const escape = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+  );
+
+async function api(path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (state.token) headers["x-outreach-token"] = state.token;
+  if (options.json !== undefined) {
+    headers["content-type"] = "application/json";
+    options.body = JSON.stringify(options.json);
+  }
+
+  const response = await fetch(path, { ...options, headers });
+
+  if (response.status === 401) {
+    const token = prompt("This dashboard is token-protected. Paste the token:");
+    if (token) {
+      state.token = token;
+      localStorage.setItem("outreachToken", token);
+      return api(path, options);
+    }
+    throw new Error("Unauthorised");
+  }
+
+  const payload = response.status === 204 ? null : await response.json().catch(() => null);
+  if (!response.ok) throw new Error(payload?.error || `${response.status} ${response.statusText}`);
+  return payload;
+}
+
+let toastTimer;
+function toast(message) {
+  const element = $("#toast");
+  element.textContent = message;
+  element.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove("show"), 2600);
+}
+
+const percent = (value) => `${Math.round((value || 0) * 100)}%`;
+const day = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "—");
+
+/* ---- Header ---------------------------------------------------------- */
+
+async function loadStats() {
+  const stats = await api("/api/stats");
+  $("#stats").innerHTML = [
+    ["Sent this week", stats.sentThisWeek],
+    ["Open rate", percent(stats.openRate)],
+    ["Reply rate", percent(stats.replyRate)],
+    ["Conversations", stats.replied],
+    ["Awaiting review", stats.awaitingReview],
+    ["Approved", stats.approvedNotSent],
+    ["Left today", stats.remainingToday],
+    ["Leads", stats.totalLeads],
+  ]
+    .map(([label, value]) => `<div class="stat"><b>${escape(value)}</b><span>${escape(label)}</span></div>`)
+    .join("");
+}
+
+async function loadStatus() {
+  const { wiring } = await api("/api/status");
+  const sending = wiring.senderIsLive
+    ? `<b style="color: var(--warn)">${escape(wiring.sender)} — live</b>`
+    : `${escape(wiring.sender)}`;
+  $("#wiring").innerHTML =
+    `${escape(wiring.databasePath)} · model ${escape(wiring.model)}` +
+    `${wiring.modelReady ? "" : ' <span style="color: var(--bad)">(no API key)</span>'}` +
+    ` · research: ${escape(wiring.researchProviders.join(", "))} · sending via ${sending}`;
+}
+
+/* ---- Review ---------------------------------------------------------- */
+
+async function loadDrafts() {
+  const status = $("#reviewKind").value;
+  const niche = $("#reviewNiche").value;
+  const query = new URLSearchParams({ status, limit: "100" });
+  if (niche) query.set("niche", niche);
+
+  state.drafts = await api(`/api/emails?${query}`);
+  state.selected = new Set([...state.selected].filter((id) => state.drafts.some((row) => row.email.id === id)));
+  renderDrafts();
+}
+
+function renderDrafts() {
+  const container = $("#drafts");
+  const editable = $("#reviewKind").value === "draft";
+  $("#reviewCount").textContent = `${state.drafts.length} email${state.drafts.length === 1 ? "" : "s"}`;
+
+  if (state.drafts.length === 0) {
+    container.innerHTML = `<div class="panel empty">Nothing here. Import leads, research them, then draft.</div>`;
+    updateApproveButton();
+    return;
+  }
+
+  container.innerHTML = state.drafts
+    .map(({ email, lead }) => {
+      const checked = state.selected.has(email.id) ? "checked" : "";
+      return `
+      <article class="card ${state.selected.has(email.id) ? "selected" : ""}" data-id="${email.id}">
+        <header>
+          <div class="row">
+            ${editable ? `<input type="checkbox" class="pick" data-id="${email.id}" ${checked} />` : ""}
+            <div class="who">${escape(lead.company)}
+              <small>${escape(lead.contactName || "no contact name")} · ${escape(lead.email)}${lead.niche ? " · " + escape(lead.niche) : ""}</small>
+            </div>
+          </div>
+          <div class="row">
+            <span class="tag ${escape(email.kind)}">${escape(email.kind.replace("_", " "))}</span>
+            <span class="tag ${escape(email.status)}">${escape(email.status)}</span>
+            ${email.edited ? '<span class="tag">edited</span>' : ""}
+          </div>
+        </header>
+        <input class="subject" data-id="${email.id}" value="${escape(email.subject)}" ${editable ? "" : "readonly"} />
+        <textarea class="body" data-id="${email.id}" ${editable ? "" : "readonly"}>${escape(email.body)}</textarea>
+        <p class="basis"><b>Opening rests on:</b> ${escape(email.basis || "—")} <span class="muted">— check this against the research before approving.</span></p>
+        <div class="row spread" style="margin-top: 10px">
+          <div class="row">
+            <button class="small" data-open-lead="${lead.id}">Lead &amp; research</button>
+            ${email.failureReason ? `<span class="tag failed">${escape(email.failureReason.slice(0, 90))}</span>` : ""}
+          </div>
+          <div class="row">
+            ${editable ? `<button class="small" data-save="${email.id}">Save edit</button>` : ""}
+            ${email.status === "approved" ? `<button class="small" data-unapprove="${email.id}">Un-approve</button>` : ""}
+            ${email.status === "draft" ? `<button class="small primary" data-approve="${email.id}">Approve</button>` : ""}
+            ${email.status === "draft" || email.status === "approved" ? `<button class="small danger" data-discard="${email.id}">Discard</button>` : ""}
+          </div>
+        </div>
+      </article>`;
+    })
+    .join("");
+
+  updateApproveButton();
+}
+
+function updateApproveButton() {
+  const button = $("#approveSelected");
+  button.disabled = state.selected.size === 0;
+  button.textContent = state.selected.size ? `Approve ${state.selected.size} selected` : "Approve selected";
+}
+
+/* ---- Leads ----------------------------------------------------------- */
+
+async function loadLeads() {
+  const query = new URLSearchParams({ limit: "300" });
+  const status = $("#leadStatus").value;
+  const niche = $("#leadNiche").value;
+  const search = $("#leadSearch").value.trim();
+  if (status) query.set("status", status);
+  if (niche) query.set("niche", niche);
+  if (search) query.set("search", search);
+
+  state.leads = await api(`/api/leads?${query}`);
+  const body = $("#leadTable tbody");
+  $("#leadsEmpty").hidden = state.leads.length > 0;
+
+  body.innerHTML = state.leads
+    .map(
+      (lead) => `
+      <tr class="clickable" data-open-lead="${lead.id}">
+        <td><b>${escape(lead.company)}</b><br /><span class="muted">${escape(lead.email)}</span></td>
+        <td>${escape(lead.contactName || "—")}</td>
+        <td>${escape(lead.niche || "—")}</td>
+        <td><span class="tag ${escape(lead.status)}">${escape(lead.status)}</span></td>
+        <td>${lead.emails.map((email) => `<span class="tag ${escape(email.status)}">${escape(email.kind.replace("_", " "))}</span>`).join(" ") || "—"}</td>
+        <td class="muted">${day(lead.createdAt)}</td>
+      </tr>`,
+    )
+    .join("");
+}
+
+async function openLead(id) {
+  const { lead, research, emails, events } = await api(`/api/leads/${id}`);
+  const dialog = $("#leadDialog");
+
+  dialog.innerHTML = `
+    <div class="row spread">
+      <h2>${escape(lead.company)}</h2>
+      <button id="closeLead" class="small">Close</button>
+    </div>
+    <p class="muted">${escape(lead.email)}${lead.website ? ` · <a href="${escape(lead.website)}" target="_blank" rel="noreferrer noopener">${escape(lead.website)}</a>` : ""}</p>
+    <div class="row" style="margin-bottom: 12px">
+      <span class="tag ${escape(lead.status)}">${escape(lead.status)}</span>
+      <button class="small" data-mark="replied">They replied</button>
+      <button class="small" data-mark="opened">They opened it</button>
+      <button class="small" data-mark="bounced">It bounced</button>
+      <button class="small danger" data-set-status="discarded">Discard lead</button>
+      <button class="small" data-set-status="closed">Close lead</button>
+    </div>
+    <h2>Research</h2>
+    ${
+      research.length === 0
+        ? '<p class="muted">Nothing researched yet.</p>'
+        : research
+            .map(
+              (record) => `<p class="muted">${escape(record.source)} · ${day(record.createdAt)} · ${record.ok ? "ok" : "failed"}</p>
+                 <pre class="research">${escape(record.raw)}</pre>`,
+            )
+            .join("")
+    }
+    <h2>Emails</h2>
+    ${
+      emails.length === 0
+        ? '<p class="muted">None yet.</p>'
+        : emails
+            .map(
+              (email) => `<p><span class="tag ${escape(email.status)}">${escape(email.kind.replace("_", " "))} · ${escape(email.status)}</span>
+                 <b>${escape(email.subject)}</b></p><pre class="research">${escape(email.body)}</pre>`,
+            )
+            .join("")
+    }
+    <h2>History</h2>
+    <div class="log">${events.map((event) => `${day(event.createdAt)}  ${escape(event.kind)}${event.detail ? "  " + escape(event.detail) : ""}`).join("\n") || "nothing yet"}</div>
+  `;
+
+  dialog.querySelector("#closeLead").onclick = () => dialog.close();
+  dialog.querySelectorAll("[data-mark]").forEach((button) => {
+    button.onclick = async () => {
+      await api(`/api/leads/${id}/engagement`, { method: "POST", json: { kind: button.dataset.mark } });
+      toast(`Recorded: ${button.dataset.mark}`);
+      dialog.close();
+      await refreshAll();
+    };
+  });
+  dialog.querySelectorAll("[data-set-status]").forEach((button) => {
+    button.onclick = async () => {
+      await api(`/api/leads/${id}`, { method: "PATCH", json: { status: button.dataset.setStatus } });
+      dialog.close();
+      await refreshAll();
+    };
+  });
+
+  dialog.showModal();
+}
+
+/* ---- Settings -------------------------------------------------------- */
+
+async function loadSettings() {
+  const settings = await api("/api/settings");
+  state.settings = settings;
+  const form = $("#settingsForm");
+
+  form.name.value = settings.senderProfile.name;
+  form.email.value = settings.senderProfile.email;
+  form.headline.value = settings.senderProfile.headline;
+  form.link.value = settings.senderProfile.link || "";
+  form.proofPoints.value = settings.senderProfile.proofPoints.join("\n");
+  form.cvText.value = settings.senderProfile.cvText || "";
+  form.offerTemplate.value = settings.offerTemplate;
+  form.targetNiche.value = settings.targetNiche;
+  form.dailySendLimit.value = settings.dailySendLimit;
+  form.sendSpacingSeconds.value = settings.sendSpacingSeconds;
+  form.followUpDelayDays.value = settings.followUpDelayDays;
+  form.maxFollowUps.value = String(settings.maxFollowUps);
+  form.followUpRequiresOpen.value = String(settings.followUpRequiresOpen);
+}
+
+$("#settingsForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.target;
+
+  await api("/api/settings", {
+    method: "PUT",
+    json: {
+      senderProfile: {
+        name: form.name.value,
+        email: form.email.value,
+        headline: form.headline.value,
+        link: form.link.value,
+        proofPoints: form.proofPoints.value.split("\n").map((line) => line.trim()).filter(Boolean),
+        cvText: form.cvText.value,
+      },
+      offerTemplate: form.offerTemplate.value,
+      targetNiche: form.targetNiche.value,
+      dailySendLimit: Number(form.dailySendLimit.value),
+      sendSpacingSeconds: Number(form.sendSpacingSeconds.value),
+      followUpDelayDays: Number(form.followUpDelayDays.value),
+      maxFollowUps: Number(form.maxFollowUps.value),
+      followUpRequiresOpen: form.followUpRequiresOpen.value === "true",
+    },
+  });
+
+  $("#settingsSaved").textContent = "Saved.";
+  setTimeout(() => ($("#settingsSaved").textContent = ""), 2500);
+  await loadStats();
+});
+
+/* ---- Jobs ------------------------------------------------------------ */
+
+async function runAction(action) {
+  const limit = Number($("#actionLimit").value) || 25;
+
+  if (action === "send") {
+    const stats = await api("/api/stats");
+    const count = Math.min(limit, stats.approvedNotSent, stats.remainingToday);
+    if (count === 0) {
+      toast("Nothing to send: either nothing is approved or today's limit is used up.");
+      return;
+    }
+    // The only irreversible button on the page.
+    if (!confirm(`Send up to ${count} approved email${count === 1 ? "" : "s"} now?`)) return;
+  }
+
+  const job = await api(`/api/actions/${action}`, { method: "POST", json: { limit } });
+  watchJob(job);
+}
+
+function watchJob(job) {
+  $("#jobPanel").hidden = false;
+  $("#jobTitle").textContent = `${job.kind} — running`;
+  $("#jobLog").textContent = "starting…";
+  clearInterval(state.jobTimer);
+
+  state.jobTimer = setInterval(async () => {
+    const current = await api(`/api/jobs/${job.id}`).catch(() => null);
+    if (!current) return;
+
+    $("#jobLog").textContent = current.log.join("\n") || "working…";
+    if (current.state === "running") return;
+
+    clearInterval(state.jobTimer);
+    $("#jobTitle").textContent = `${current.kind} — ${current.state}`;
+    if (current.error) $("#jobLog").textContent += `\n\n${current.error}`;
+    toast(`${current.kind} ${current.state}`);
+    await refreshAll();
+  }, 1200);
+}
+
+/* ---- Wiring ---------------------------------------------------------- */
+
+document.addEventListener("click", async (event) => {
+  const target = event.target.closest("[data-action], [data-approve], [data-discard], [data-unapprove], [data-save], [data-open-lead], [data-tab]");
+  if (!target) return;
+
+  try {
+    if (target.dataset.action) return void (await runAction(target.dataset.action));
+
+    if (target.dataset.tab) {
+      state.tab = target.dataset.tab;
+      for (const button of document.querySelectorAll("#tabs button")) {
+        button.setAttribute("aria-selected", String(button.dataset.tab === state.tab));
+      }
+      $("#tab-review").hidden = state.tab !== "review";
+      $("#tab-leads").hidden = state.tab !== "leads";
+      $("#tab-settings").hidden = state.tab !== "settings";
+      if (state.tab === "leads") await loadLeads();
+      if (state.tab === "settings") await loadSettings();
+      return;
+    }
+
+    if (target.dataset.openLead) return void (await openLead(Number(target.dataset.openLead)));
+
+    if (target.dataset.save) {
+      const id = Number(target.dataset.save);
+      await api(`/api/emails/${id}`, {
+        method: "PATCH",
+        json: {
+          subject: document.querySelector(`input.subject[data-id="${id}"]`).value,
+          body: document.querySelector(`textarea.body[data-id="${id}"]`).value,
+        },
+      });
+      toast("Saved. Approval was cleared, so approve it again when you are happy.");
+      return void (await loadDrafts());
+    }
+
+    for (const [attribute, path] of [["approve", "approve"], ["unapprove", "unapprove"], ["discard", "discard"]]) {
+      if (target.dataset[attribute]) {
+        await api(`/api/emails/${target.dataset[attribute]}/${path}`, { method: "POST" });
+        toast(`${path}d`);
+        await loadDrafts();
+        return void (await loadStats());
+      }
+    }
+  } catch (error) {
+    toast(error.message);
+  }
+});
+
+document.addEventListener("change", (event) => {
+  if (!event.target.classList.contains("pick")) return;
+  const id = Number(event.target.dataset.id);
+  if (event.target.checked) state.selected.add(id);
+  else state.selected.delete(id);
+  event.target.closest(".card").classList.toggle("selected", event.target.checked);
+  updateApproveButton();
+});
+
+$("#selectAll").onclick = () => {
+  const allSelected = state.drafts.every((row) => state.selected.has(row.email.id));
+  state.selected = allSelected ? new Set() : new Set(state.drafts.map((row) => row.email.id));
+  renderDrafts();
+};
+
+$("#approveSelected").onclick = async () => {
+  const ids = [...state.selected];
+  const result = await api("/api/emails/approve", { method: "POST", json: { ids } });
+  state.selected.clear();
+  toast(`${result.approved} approved${result.failed.length ? `, ${result.failed.length} could not be` : ""}.`);
+  await loadDrafts();
+  await loadStats();
+};
+
+$("#jobClose").onclick = () => ($("#jobPanel").hidden = true);
+$("#reviewKind").onchange = loadDrafts;
+$("#reviewNiche").onchange = loadDrafts;
+$("#leadStatus").onchange = loadLeads;
+$("#leadNiche").onchange = loadLeads;
+
+let searchTimer;
+$("#leadSearch").oninput = () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadLeads, 250);
+};
+
+$("#showAddLead").onclick = () => $("#addLeadDialog").showModal();
+$("#addLeadForm").addEventListener("submit", async (event) => {
+  if (event.submitter?.value !== "add") return;
+  const data = Object.fromEntries(new FormData(event.target));
+  try {
+    const { duplicate } = await api("/api/leads", { method: "POST", json: data });
+    toast(duplicate ? "That address is already on the list." : "Lead added.");
+    event.target.reset();
+    await refreshAll();
+  } catch (error) {
+    toast(error.message);
+  }
+});
+
+$("#showImport").onclick = () => $("#importDialog").showModal();
+$("#importCancel").onclick = () => $("#importDialog").close();
+$("#importFile").onchange = async (event) => {
+  const file = event.target.files[0];
+  if (file) $("#importText").value = await file.text();
+};
+$("#importSubmit").onclick = async () => {
+  const csv = $("#importText").value.trim();
+  if (!csv) return toast("Nothing to import.");
+
+  const niche = $("#importNiche").value.trim();
+  const query = niche ? `?niche=${encodeURIComponent(niche)}` : "";
+
+  try {
+    const result = await api(`/api/leads/import${query}`, {
+      method: "POST",
+      headers: { "content-type": "text/csv" },
+      body: csv,
+    });
+
+    $("#importLog").textContent = [
+      `${result.inserted} imported.`,
+      `${result.skipped} already on the list.`,
+      ...result.skippedRows.map((row) => `row ${row.row}: ${row.reason}`),
+      ...result.invalid.map((row) => `row ${row.row}: ${row.reason}`),
+      result.ignoredColumns.length ? `columns ignored: ${result.ignoredColumns.join(", ")}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    await refreshAll();
+  } catch (error) {
+    $("#importLog").textContent = error.message;
+  }
+};
+
+async function loadNiches() {
+  const niches = await api("/api/niches");
+  for (const select of [$("#reviewNiche"), $("#leadNiche")]) {
+    const current = select.value;
+    select.innerHTML =
+      '<option value="">Every niche</option>' +
+      niches.map((niche) => `<option${niche === current ? " selected" : ""}>${escape(niche)}</option>`).join("");
+  }
+}
+
+async function refreshAll() {
+  await Promise.all([loadStats(), loadStatus(), loadNiches(), loadDrafts()]);
+  if (state.tab === "leads") await loadLeads();
+}
+
+refreshAll().catch((error) => toast(error.message));
+</script>
+</body>
+</html>
